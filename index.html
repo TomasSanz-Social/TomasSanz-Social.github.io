@@ -49,9 +49,9 @@ h1 em{font-weight:700}
 </style>
 <main>
 <section class="hero" id="inicio">
-  <header class="top"><a class="logo" href="#inicio">Tomas</a><nav aria-label="Principal"><a href="#sistema">Sistema</a><a href="#casos">Casos</a><a href="#contacto">Contacto</a></nav></header>
+  <header class="top"><a class="logo" href="#inicio">Tomàs</a><nav aria-label="Principal"><a href="#sistema">Sistema</a><a href="#casos">Casos</a><a href="#contacto">Contacto</a></nav></header>
   <video class="bgv" autoplay muted loop playsinline poster="v/fondo.jpg" src="v/fondo.mp4" aria-hidden="true" tabindex="-1"></video>
-  <div class="me"><video autoplay muted loop playsinline poster="v/yo.jpg" src="v/yo.mp4" aria-label="Tomas grabando con el móvil en un rodaje"></video></div>
+  <div class="me"><video autoplay muted loop playsinline poster="v/yo.jpg" src="v/yo.mp4" aria-label="Tomàs grabando con el móvil en un rodaje"></video></div>
   <div class="say">
     <div class="ph"><video autoplay muted loop playsinline poster="k/dia3.jpg" src="k/dia3.mp4" aria-label="Día 3 creando una marca de pasta"></video></div>
     <h1>Hago que empresas <em>lleguen a más gente</em> gracias a redes</h1>
@@ -174,7 +174,7 @@ h1 em{font-weight:700}
 <section class="wrap cas" id="casos">
   <div><h2>Algunos casos de éxito</h2></div>
   <ul>
-    <li style="background-image:url(k/b155.jpg)"><div class="iph"><div><img src="k/c155.jpg" alt="Portada del vídeo con 160K visualizaciones" loading="lazy"><i></i></div></div><div class="tx"><span class="pill">160K visualizaciones</span><h3>+70 % de facturación en el primer mes</h3><p>Lanzamiento de un restaurante que se tradujo en un incremento del 70 % de la facturación durante el primer mes.</p></div></li>
+    <li style="background-image:url(k/b155.jpg)"><div class="iph"><div><img src="k/c155.jpg" alt="Portada del vídeo con 160K visualizaciones" loading="lazy"><i></i></div></div><div class="tx"><span class="pill">160K visualizaciones</span><h3>+60 % de facturación en 3 meses</h3><p>Lanzamiento de un restaurante que se tradujo en un incremento del 60 % de la facturación en 3 meses.</p></div></li>
     <li style="background-image:url(k/b870.jpg)"><div class="iph"><div><img src="k/870.jpg" alt="Portada del vídeo con 870K visualizaciones" loading="lazy"><i></i></div></div><div class="tx"><span class="pill">870K visualizaciones</span><h3>+500 personas interesadas en el producto</h3><p>Dejaron comentarios y recibieron posteriormente el enlace para acceder a él.</p></div></li>
     <li style="background-image:url(k/b430.jpg)"><div class="iph"><div><img src="k/430.jpg" alt="Portada del vídeo con 680K visualizaciones" loading="lazy"><i></i></div></div><div class="tx"><span class="pill">680K visualizaciones</span><h3>Más comunidad y nuevos seguidores</h3><p>Impacto directo en el crecimiento de la comunidad, impulsando la captación de nuevos seguidores.</p></div></li>
     <li style="background-image:url(k/b30.jpg)"><div class="iph"><div><img src="k/30.jpg" alt="Portada del vídeo con 30K visualizaciones" loading="lazy"><i></i></div></div><div class="tx"><span class="pill">30K visualizaciones</span><h3>+1.100 comentarios</h3><p>Más de 1.000 personas interesadas en los productos mencionados en el vídeo.</p></div></li>
@@ -216,8 +216,8 @@ h1 em{font-weight:700}
 const TEL = '';    // con prefijo y sin espacios, p. ej. 34XXXXXXXXX
 const MAIL = 'tosabel3@gmail.com';
 const ASUNTO = 'Quiero impulsar las redes de mi marca';
-const CUERPO = 'Hola, Tomas:\r\n\r\nHe visto tu portfolio y me gustaría hablar contigo sobre las redes de mi marca.\r\n\r\nMi marca es: \r\nLo que quiero conseguir es: \r\n\r\n';
-const MSG = 'Hola, Tomas. He visto tu portfolio y me gustaría hablar contigo.';
+const CUERPO = 'Hola, Tomàs:\r\n\r\nHe visto tu portfolio y me gustaría hablar contigo sobre las redes de mi marca.\r\n\r\nMi marca es: \r\nLo que quiero conseguir es: \r\n\r\n';
+const MSG = 'Hola, Tomàs. He visto tu portfolio y me gustaría hablar contigo.';
 // ---- VÍDEOS: [archivo en k/, visualizaciones] ----
 const V = [
  [['870','870K'],['209','209K'],['48','48K'],['430','680K'],['155','160K'],['42','42K']],
@@ -327,7 +327,7 @@ const draw=()=>{
  <text x="${x+p}" y="${y+p+L.fs*.85}" font-size="${L.fs}" font-weight="600" fill="${ink}">${i?'Ventas':'Comunidad'}</text>
  <g transform="translate(${x+w-p-z/2} ${y+p+z/2-5}) scale(${z/38})"><rect x="-19" y="-19" width="38" height="38" rx="11" fill="url(#ti)" stroke="#fff" stroke-width="2"/>${i?euro:'<image href="k/ig2.png" x="-11" y="-11" width="22" height="22"/>'}</g>
  <text id="n${i}" x="${x+p-2}" y="${y+h-p-L.cap*1.7}" font-size="${L.num}" font-weight="700" letter-spacing="-.05em" fill="${ink}"></text>
- <text x="${x+p}" y="${y+h-p}" font-size="${L.cap}" fill="#4d4842">${i?'de facturación':'nuevos seguidores'}</text></g>`}).join('')}`;
+ <text x="${x+p}" y="${y+h-p}" font-size="${L.cap}" fill="#4d4842">${i?'facturación':'seguidores'}</text></g>`}).join('')}`;
  const z=sw*2.6;Object.assign(fd.style,{left:(px+z)/W*100+'%',top:(py+z)/H*100+'%',width:(pw-2*z)/W*100+'%',height:(ph-2*z)/H*100+'%',borderRadius:`${(q-z)/(pw-2*z)*100}% / ${(q-z)/(ph-2*z)*100}%`});reels(0);
  layer=el.querySelector('#ly');nums();
  if(still.matches)for(let i=0;i<9;i++){add();flow[i].t=i*.105+.06;place(flow[i])}
@@ -335,7 +335,7 @@ const draw=()=>{
 // Salidas: comunidad sale por el tercer tramo; ventas, por el final
 const leg=i=>{const e=L.ends[i],v=L.v,a=i?at(L.fin-4,0):at(L.mid,v?-rad(L.mid)*.5:rad(L.mid)*.5);
  return v?(i?[a,[a[0],a[1]+34],[e[0],e[1]-44],e]:[a,[a[0]-46,a[1]+30],[e[0],e[1]-76],e]):(i?[a,[a[0]+30,a[1]+10],[e[0]+70,e[1]-60],e]:[a,[a[0],a[1]+50],[e[0],e[1]-50],e])};
-const nums=()=>{el.querySelector('#n0').textContent='+'+nf(F);el.querySelector('#n1').textContent='+'+nf(E)+' €'};
+const nums=()=>{el.querySelector('#n0').textContent=el.querySelector('#n1').textContent='Más'};
 let id=0;
 const add=()=>{const to=id%2,k=[.52,-.5,.3,-.34,.6,-.62][id%6],g=document.createElementNS(NS,'g');
  g.innerHTML=`<rect x="-19" y="-15" width="38" height="38" rx="11" fill="#191919" opacity=".1"/><rect x="-19" y="-19" width="38" height="38" rx="11" fill="url(#ti)" stroke="#fff" stroke-width="2"/><path d="M-10-15.500H9" stroke="#fff" stroke-width="2.200" stroke-linecap="round" opacity=".95"/><image href="k/${(id>>1)%2?'tt2':'ig2'}.png" x="-11.500" y="-11" width="23" height="23"/><g opacity="0">${to?euro:person}</g>`;
