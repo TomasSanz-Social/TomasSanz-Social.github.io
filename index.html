@@ -98,9 +98,10 @@ h1 em{font-weight:700}
 .gl svg{width:clamp(28px,3.200vw,44px);height:auto;margin-bottom:auto;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .gl h3{font-size:clamp(16px,1.350vw,19px);line-height:1.18;letter-spacing:-.03em}
 .gl p{font-size:clamp(13px,1.080vw,15.500px);line-height:1.380;color:#4a4541;margin-top:6px}
-.gr .fin{display:flex;align-items:center;padding-left:clamp(16px,2vw,28px);font-size:clamp(14px,1.150vw,16px);line-height:1.4;color:var(--dim)}.fin b{color:var(--ink)}
-@media(max-width:860px){.sys{grid-template-columns:1fr}.sys>div{position:static}.gl svg{width:40px}.gl h3{font-size:20px}.gl p{font-size:15px}.gr li{aspect-ratio:3/2}.gr .fin{font-size:16px}}
-@media(max-width:560px){.gr{grid-auto-rows:1fr}.gr li{aspect-ratio:auto;min-height:47vw}.gl svg{width:30px;margin-bottom:auto}.gl h3{font-size:clamp(15.500px,4.300vw,18px);margin-top:18px}.gl p{font-size:14px;line-height:1.36}.gr .fin{font-size:15px;padding-left:14px}}
+.gr .fin{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(14px,1.600vw,22px);border-radius:clamp(18px,2vw,28px);font-size:clamp(14px,1.100vw,16px);line-height:1.36;color:var(--ink);background:linear-gradient(145deg,#fff6cf,var(--acc) 48%,#ffe07a);border:1px solid #fff3bf;box-shadow:0 22px 46px rgba(214,170,30,.28),0 2px 6px rgba(25,25,25,.06),inset 0 1px 1px #fff,inset 0 0 26px rgba(255,255,255,.5)}
+.fin small{font-size:1em;font-weight:600;margin-bottom:auto}.fin strong{display:block;font-size:clamp(58px,6.200vw,92px);font-weight:700;line-height:.9;letter-spacing:-.065em;margin:8px 0 8px -.04em}.fin b{font-weight:600}
+@media(max-width:860px){.sys{grid-template-columns:1fr}.sys>div{position:static}.gl svg{width:40px}.gl h3{font-size:20px}.gl p{font-size:15px}.gr li{aspect-ratio:3/2}.gr .fin{font-size:16px}.fin strong{font-size:clamp(70px,11vw,96px)}}
+@media(max-width:560px){.gr{grid-auto-rows:1fr}.gr li{aspect-ratio:auto;min-height:47vw}.gl svg{width:30px;margin-bottom:auto}.gl h3{font-size:clamp(15.500px,4.300vw,18px);margin-top:18px}.gl p{font-size:14px;line-height:1.36}.gr .fin{font-size:14px}.fin strong{font-size:clamp(50px,16vw,70px)}}
 </style>
 <section class="wrap sys" id="sistema">
   <div><h2>Mi sistema, paso a paso.</h2><p class="st">Nada queda al azar. Primero entiendo qué funciona en tu sector y después lo convierto en vídeos con tu identidad.</p></div>
@@ -111,7 +112,7 @@ h1 em{font-weight:700}
     <li class="gl"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15h32v20H4ZM4 15l2-8 31-3-1 7ZM13 6l-4 8M23 5l-4 9M33 4l-4 9M17 20.500v9l8-4.500Z"/></svg><h3>Dirección y rodaje</h3><p>Dirijo y grabo cada vídeo en persona.</p></li>
     <li class="gl"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 10h13v9H3ZM19 10h18v9H19ZM8 23h18v9H8ZM22 4v32M19 4h6"/></svg><h3>Edición</h3><p>Con el estilo y la identidad de tu marca.</p></li>
     <li class="gl"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 4v32h32M10 28l8-9 6 5 11-14M27 10h8v8"/></svg><h3>Análisis</h3><p>Cada vídeo mejora el siguiente.</p></li>
-    <li class="fin"><span>Mínimo <b>40K visualizaciones</b> con los primeros 8 vídeos de una cuenta nueva</span></li>
+    <li class="fin"><small>Mínimo</small><strong>40K</strong><span><b>visualizaciones</b> con los primeros 8 vídeos de una cuenta nueva</span></li>
   </ol>
 </section>
 
