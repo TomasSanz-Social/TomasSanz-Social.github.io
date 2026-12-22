@@ -69,6 +69,11 @@ h1 em{font-weight:700}
 <style>
 .who{padding-block:clamp(70px,8.500vw,130px) clamp(50px,5vw,76px)}
 .who h2{max-width:17ch}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,530px);gap:clamp(20px,6vw,100px);align-items:start}
+.sup{padding-top:.5em;max-width:46ch}.sup b{display:block;font-size:clamp(18px,1.700vw,25px);font-weight:600;line-height:1.36;letter-spacing:-.025em;text-wrap:pretty}
+.sup p,.st,.cas p.st{font-size:clamp(16px,1.250vw,18px);line-height:1.55;color:var(--dim);text-wrap:pretty}.sup b+p{margin-top:16px}
+@media(max-width:860px){.duo{grid-template-columns:1.1fr 1fr;gap:28px}.sup{padding-top:.2em}}
+@media(max-width:640px){.duo{grid-template-columns:1fr;gap:18px}.sup{padding-top:0}}
 .fun{margin-top:clamp(36px,4.500vw,64px)}
 .fw{position:relative}
 .fd{position:absolute;overflow:hidden;background:#0b0b0b}.fd video{position:absolute;inset:0;will-change:transform}.fd i{position:absolute;z-index:1;left:31%;width:38%;top:2.300%;aspect-ratio:3.700;border-radius:99px;background:#0b0b0b}
@@ -77,14 +82,15 @@ h1 em{font-weight:700}
 .fl{animation:dash 1.600s linear infinite}@keyframes dash{to{stroke-dashoffset:-20}}
 </style>
 <section class="wrap who">
-  <h2>Consigo que miles de personas descubran nuevas marcas y negocios.</h2>
+  <div class="duo"><h2>Consigo que miles de personas descubran nuevas marcas y negocios.</h2>
+  <div class="sup"><b>Contenido orgánico para Instagram y TikTok, pensado para que la gente se pare, lo vea y recuerde tu marca.</b><p>Me ocupo de todo, desde la primera idea hasta el análisis de los resultados. Tú te centras en tu negocio.</p></div></div>
   <div class="fun"><div class="fw"><svg id="fun" role="img" aria-label="Embudo animado: las visualizaciones de Instagram y TikTok salen de un móvil, entran en el embudo como atención y salen convertidas en comunidad, con más seguidores, y en ventas, con más facturación"></svg><div class="fd" id="fd" aria-hidden="true"><i></i></div></div></div>
 </section>
 
 <style>
 .sys{padding-block:clamp(50px,5vw,76px) clamp(80px,9vw,140px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,530px);gap:clamp(36px,6vw,100px)}
 .sys>div{position:sticky;top:112px;align-self:start}
-.sys .st{margin-top:14px;color:var(--dim)}
+.sys .st,.cas .st{margin-top:18px;max-width:40ch}
 .gr{--gap:clamp(12px,1.700vw,22px);position:relative;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
 .gr>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
 .gr li{position:relative;aspect-ratio:1}
@@ -97,7 +103,7 @@ h1 em{font-weight:700}
 @media(max-width:560px){.gr{grid-auto-rows:1fr}.gr li{aspect-ratio:auto;min-height:47vw}.gl svg{width:30px;margin-bottom:auto}.gl h3{font-size:clamp(15.500px,4.300vw,18px);margin-top:18px}.gl p{font-size:14px;line-height:1.36}.gr .fin{font-size:15px;padding-left:14px}}
 </style>
 <section class="wrap sys" id="sistema">
-  <div><h2>Mi sistema, paso a paso.</h2><p class="st">Nada queda al azar. Cada decisión tiene un objetivo.</p></div>
+  <div><h2>Mi sistema, paso a paso.</h2><p class="st">Nada queda al azar. Primero entiendo qué funciona en tu sector y después lo convierto en vídeos con tu identidad.</p></div>
   <ol class="gr">
     <svg viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true"><g stroke-linecap="round"><path d="M48 48H152C200 100 0 100 48 150H152C200 200 0 200 48 252H102" stroke="#FFEA96" stroke-width="26" vector-effect="non-scaling-stroke"/><path class="fl" d="M48 48H152C200 100 0 100 48 150H152C200 200 0 200 48 252H102" stroke="#191919" stroke-width="2" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/></g></svg>
     <li class="gl"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="12"/><path d="m26 26 10 10M11 20v-3M17 20v-9M23 20v-6"/></svg><h3>Análisis del mercado</h3><p>Tendencias de España y del mercado anglosajón.</p></li>
@@ -111,9 +117,9 @@ h1 em{font-weight:700}
 
 <style>
 .dark{background:var(--ink);color:#fff;padding-block:clamp(76px,8.500vw,130px)}
-.dark h2{max-width:18ch}.dark .st{margin-top:16px;color:#c9c4bf;max-width:56ch}
+.dark h2{max-width:18ch}.dark .st{margin-top:20px;color:#c9c4bf;max-width:44ch}
 .top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,530px);gap:clamp(36px,6vw,100px);align-items:start}
-.dark h2{max-width:11ch}
+.dark h2{max-width:15ch}
 .an{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.700vw,22px)}
 .an .ph{height:auto;min-height:0;width:100%}
 .gp{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;gap:clamp(8px,1vw,12px);padding:11px;background:linear-gradient(rgba(25,25,25,.42),rgba(25,25,25,.62)),url(k/blur.jpg) 50%/cover}
@@ -134,7 +140,7 @@ h1 em{font-weight:700}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
 </style>
 <section class="dark" id="resultados" aria-label="Resultados"><div class="wrap">
-    <div class="top2"><h2>Qué hace un vídeo de <em>+870K visitas</em></h2>
+    <div class="top2"><div><h2>Un ejemplo de cómo convierto un vídeo viral en un vídeo que <em>vende</em></h2><p class="st">Parto de una idea o tendencia con potencial viral y la adapto a la marca. Cada parte del vídeo cumple una función: despertar interés, conectar con la audiencia y llevarla a actuar.</p></div>
   <div class="an">
     <div class="ph"><video id="an" muted loop playsinline preload="metadata" poster="k/full.jpg" src="k/full.mp4" aria-label="Vídeo de 870.000 visualizaciones"></video><span class="tag"><svg viewBox="0 0 13 14" fill="none" stroke="#fff" stroke-width="1.700" stroke-linejoin="round" aria-hidden="true"><path d="M2 1.500v11L11.500 7Z"/></svg>870K</span></div>
     <div class="gp"><div class="tl" id="tl" aria-hidden="true"></div><ol id="parts"></ol></div>
@@ -145,9 +151,9 @@ h1 em{font-weight:700}
 
 <style>
 .vids{padding-block:clamp(76px,8.500vw,130px) clamp(60px,6vw,90px);overflow:hidden}
-.vids .hd{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px}
+.vids .hd{margin-bottom:44px}
 .vids h2{max-width:20ch}
-.ar{display:flex;gap:8px;flex:none}
+.ar{display:flex;gap:8px;margin-top:22px}
 .ar button{width:46px;height:46px;border-radius:12px;border:0;background:#efece7;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s}
 .ar button:hover{background:var(--acc)}
 .reel{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.reel.d{cursor:grabbing}
@@ -157,8 +163,9 @@ h1 em{font-weight:700}
 @media(max-width:600px){.vids .hd{margin-bottom:30px}.ar{display:none}.row{gap:10px}.row+.row{margin-top:10px}.v{width:42vw;border-radius:16px}.v .tag{font-size:15px}}
 </style>
 <section class="vids" id="videos">
-  <div class="wrap"><div class="hd"><h2>Algunos resultados que he conseguido aplicando mi sistema.</h2>
-  <div class="ar"><button id="prev" aria-label="Vídeos anteriores"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><button id="next" aria-label="Vídeos siguientes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></button></div></div></div>
+  <div class="wrap"><div class="hd duo"><h2>Algunos resultados que he conseguido aplicando mi sistema.</h2>
+  <div class="sup"><p>Restaurantes, productos para bebé, inmobiliarias… Sectores distintos y un mismo método. El número de cada vídeo son sus visualizaciones.</p>
+  <div class="ar"><button id="prev" aria-label="Vídeos anteriores"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><button id="next" aria-label="Vídeos siguientes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></button></div></div></div></div>
   <div class="reel" id="reel" tabindex="0" role="region" aria-label="Galería de vídeos. Usa las flechas izquierda y derecha para moverte"><div class="row"></div><div class="row"></div></div>
 </section>
 <style>
@@ -185,7 +192,7 @@ h1 em{font-weight:700}
 @media(max-width:560px){.iph{width:104px;border-radius:20px;padding:4px}.iph div{border-radius:17px}.iph img{border-radius:14px}.cas li{padding:14px;gap:16px}.cas h3{font-size:clamp(18px,5vw,21px);margin:10px 0 6px}.cas p{font-size:14.500px;line-height:1.42}.cas ul{gap:14px}.pill{font-size:13px;padding:4px 10px}}
 </style>
 <section class="wrap cas" id="casos">
-  <div><h2>Algunos casos de éxito</h2></div>
+  <div><h2>Algunos casos de éxito</h2><p class="st">Las visualizaciones son solo el principio. Lo que cuenta es lo que viene después: ventas, personas interesadas y comunidad.</p></div>
   <ul>
     <li style="background-image:url(k/b155.jpg)"><div class="iph"><div><img src="k/c155.jpg" alt="Portada del vídeo con 160K visualizaciones" loading="lazy"><i></i></div></div><div class="tx"><span class="pill">160K visualizaciones</span><h3>+60 % de facturación en 3 meses</h3><p>Lanzamiento de un restaurante que se tradujo en un incremento del 60 % de la facturación en 3 meses.</p></div></li>
     <li style="background-image:url(k/b870.jpg)"><div class="iph"><div><img src="k/870.jpg" alt="Portada del vídeo con 870K visualizaciones" loading="lazy"><i></i></div></div><div class="tx"><span class="pill">870K visualizaciones</span><h3>+500 personas interesadas en el producto</h3><p>Dejaron comentarios y recibieron posteriormente el enlace para acceder a él.</p></div></li>
@@ -386,7 +393,7 @@ vid.onclick=e=>{if(innerWidth>560)return;const c=[...pt.children].findIndex(l=>l
 if(!still.matches){
  const ioV=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;ioV.unobserve(t);t.classList.add('in');setTimeout(()=>t.classList.remove('rv','in'),1500);
   if(t.matches('.num'))t.querySelectorAll('b').forEach(b=>{const [,p,v,u]=b.textContent.match(/(\D*)(\d+)(.*)/),t0=performance.now(),f=q=>{const k=Math.min(1,(q-t0)/1300);b.textContent=p+Math.round(v*(1-(1-k)**3))+u;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.12});
- document.querySelectorAll('main h2,.st,.gr>li,.cas li,.num').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)return;e.classList.add('rv');if(e.matches('li'))e.style.setProperty('--d',(([...e.parentNode.children].filter(c=>c.tagName==='LI').indexOf(e))%2)*.09+'s');ioV.observe(e)});
+ document.querySelectorAll('main h2,.st,.sup,.gr>li,.cas li,.num').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)return;e.classList.add('rv');if(e.matches('li'))e.style.setProperty('--d',(([...e.parentNode.children].filter(c=>c.tagName==='LI').indexOf(e))%2)*.09+'s');ioV.observe(e)});
 }
 
 const wa=document.getElementById('wa'),em=document.getElementById('em');
