@@ -153,19 +153,15 @@ h1 em{font-weight:700}
 .vids{padding-block:clamp(76px,8.500vw,130px) clamp(60px,6vw,90px);overflow:hidden}
 .vids .hd{margin-bottom:44px}
 .vids h2{max-width:20ch}
-.ar{display:flex;gap:8px;margin-top:22px}
-.ar button{width:46px;height:46px;border-radius:12px;border:0;background:#efece7;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s}
-.ar button:hover{background:var(--acc)}
 .reel{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.reel.d{cursor:grabbing}
 .row{display:flex;gap:14px;width:max-content;will-change:transform}.row+.row{margin-top:14px}
 .v{position:relative;flex:none;width:clamp(150px,14.500vw,212px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;margin:0;background:#e9e5e0}
 .v video{pointer-events:none}
-@media(max-width:600px){.vids .hd{margin-bottom:30px}.ar{display:none}.row{gap:10px}.row+.row{margin-top:10px}.v{width:42vw;border-radius:16px}.v .tag{font-size:15px}}
+@media(max-width:600px){.vids .hd{margin-bottom:30px}.row{gap:10px}.row+.row{margin-top:10px}.v{width:42vw;border-radius:16px}.v .tag{font-size:15px}}
 </style>
 <section class="vids" id="videos">
   <div class="wrap"><div class="hd duo"><h2>Algunos resultados que he conseguido aplicando mi sistema.</h2>
-  <div class="sup"><p>Restaurantes, productos para bebé, inmobiliarias… Sectores distintos y un mismo método. El número de cada vídeo son sus visualizaciones.</p>
-  <div class="ar"><button id="prev" aria-label="Vídeos anteriores"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><button id="next" aria-label="Vídeos siguientes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></button></div></div></div></div>
+  <div class="sup"><p>He trabajado con marcas de sectores muy diferentes. Cambia el negocio y cambia el público, pero el sistema funciona igual.</p></div></div></div>
   <div class="reel" id="reel" tabindex="0" role="region" aria-label="Galería de vídeos. Usa las flechas izquierda y derecha para moverte"><div class="row"></div><div class="row"></div></div>
 </section>
 <style>
@@ -284,7 +280,6 @@ const tick=t=>{const d=Math.min(50,t-last)/1000;last=t;
  }
  requestAnimationFrame(tick)};requestAnimationFrame(tick);
 const move=n=>{if(still.matches)x+=n*cw;else go+=n*cw};
-document.getElementById('next').onclick=()=>move(-2);document.getElementById('prev').onclick=()=>move(2);
 reel.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?-1:1)}};
 reel.onfocus=()=>{focus=reel.matches(':focus-visible')};reel.onblur=()=>{focus=false};
 reel.onpointerenter=e=>{hover=e.pointerType==='mouse'};reel.onpointerleave=()=>{hover=false};
