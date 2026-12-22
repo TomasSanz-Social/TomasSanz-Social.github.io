@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <title>Tomàs Sanz | Social Media Manager</title>
 <meta name="description" content="Hago que empresas lleguen a más gente gracias a redes.">
+<meta name="theme-color" content="#191919">
 <meta property="og:title" content="Tomàs Sanz | Social Media Manager">
 <meta property="og:description" content="Hago que empresas lleguen a más gente gracias a redes.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:"Open Sauce One";font-weight:400;font-display:swap;src:url(fonts/os-400.woff2)}
 @font-face{font-family:"Open Sauce One";font-weight:600;font-display:swap;src:url(fonts/os-600.woff2)}
@@ -16,7 +17,8 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Open Sauce One",Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ol{margin:0;padding:0}h1,h2{font-weight:700;letter-spacing:-.045em;line-height:1.05;text-wrap:balance}
-h2{font-size:clamp(32px,4vw,54px)}
+h2{font-size:clamp(33px,4vw,60px)}
+section[id]{scroll-margin-top:36px}@media(max-width:860px){#casos{scroll-margin-top:62px}}
 em{font-style:normal;color:var(--acc)}
 a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,.reel:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .wrap{max-width:1320px;margin:auto;padding-inline:var(--g)}
@@ -30,10 +32,15 @@ video{display:block;width:100%;height:100%;object-fit:cover}
 /* Medidas tomadas de la referencia: vídeo 37,8 %, móvil 17,4 %, texto 26 % del ancho */
 .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:37.8fr 62.2fr;isolation:isolate;height:54.5vw;max-height:100vh;min-height:470px;background:var(--ink);color:#fff}
 .hero a:focus-visible,.dark button:focus-visible{outline-color:var(--acc)}
-.top{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:clamp(4px,.8vw,14px) 4.2vw 0 2.6vw}
-.top a{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(14px,1.05vw,17px)}
-.top .logo{font-size:clamp(23px,2.100vw,32px);font-weight:700;letter-spacing:-.05em;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.top{position:fixed;z-index:20;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;margin:0 auto;max-width:100%;padding:clamp(4px,.8vw,14px) 4.2vw clamp(4px,.8vw,8px) 2.6vw;color:#fff;border-radius:0;transition:color .3s,transform .4s cubic-bezier(.3,.7,.2,1)}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:18px;opacity:0;transition:opacity .3s;background:linear-gradient(120deg,rgba(255,255,255,.86),rgba(253,252,250,.7) 55%,rgba(255,255,255,.82));-webkit-backdrop-filter:blur(18px) saturate(1.500);backdrop-filter:blur(18px) saturate(1.500);border:1px solid rgba(255,255,255,.95);box-shadow:0 14px 40px rgba(25,25,25,.14),inset 0 1px 1px #fff}
+.top a{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(14px,1.05vw,17px);border-radius:12px}
+.top .logo{font-size:clamp(23px,2.100vw,32px);font-weight:700;letter-spacing:-.05em}
 .top nav{display:flex;gap:clamp(18px,3vw,48px)}
+.top.sc{color:var(--ink);top:12px;left:var(--g);right:var(--g);max-width:min(1320px - 2*var(--g),100% - 2*var(--g));padding:6px 6px 6px 18px}
+.top.sc::before{opacity:1}.top.sc .logo{font-size:23px}.top.sc nav{gap:clamp(14px,2vw,30px)}.top.sc a{font-size:15px}
+.top.sc nav a:last-child{background:var(--acc);padding:0 16px;font-weight:600}
+.top a:focus-visible{outline-color:currentColor}
 .bgv{position:absolute;inset:-6%;z-index:-2;width:112%;height:112%;filter:saturate(.75)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(25,25,25,.5),rgba(25,25,25,.74) 45%,rgba(25,25,25,.64) 75%,rgba(25,25,25,.8))}
 .me{position:relative}.me video{position:absolute;left:0;top:0;width:117%;object-position:50% 60%;-webkit-mask-image:linear-gradient(90deg,#000 62%,rgba(0,0,0,.78) 76%,rgba(0,0,0,.3) 90%,transparent);mask-image:linear-gradient(90deg,#000 62%,rgba(0,0,0,.78) 76%,rgba(0,0,0,.3) 90%,transparent)}
@@ -44,12 +51,13 @@ video{display:block;width:100%;height:100%;object-fit:cover}
 .tag svg{width:13px;height:14px;flex:none}
 h1{font-size:clamp(19px,2.550vw,46px);font-weight:400;line-height:1.2;letter-spacing:-.03em}
 h1 em{font-weight:700}
-@media(max-width:900px){.say{padding-left:4vw;grid-template-columns:21vw 31vw;column-gap:3vw}}
-@media(max-width:560px){.hero{grid-template-columns:1fr;height:auto;max-height:none}.me{height:56vh;min-height:350px}.me video{width:100%;height:112%;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}.say{grid-template-columns:38vw 1fr;column-gap:20px;padding:36px 20px 44px}h1{font-size:25px}.top{padding:4px 20px}.top nav a:not(:last-child){display:none}}
+@media(max-width:900px){.say{padding-left:3vw;grid-template-columns:21vw 34vw;column-gap:3vw}h1{font-size:clamp(19px,3.350vw,30px)}}
+@media(max-height:500px) and (min-width:561px){.hero{height:100svh;min-height:330px}.say{grid-template-columns:calc((100svh - 104px)*.5625) 34vw}}
+@media(max-width:560px){.hero{display:flex;flex-direction:column;justify-content:flex-end;height:100svh;min-height:590px;max-height:900px}.me{position:absolute;inset:0 0 21%}.me video{width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 58%,transparent);mask-image:linear-gradient(#000 58%,transparent)}.say{grid-template-columns:1fr;row-gap:24px;padding:0 20px max(30px,env(safe-area-inset-bottom))}.say .ph{width:clamp(112px,min(35vw,19svh),160px)}h1{font-size:clamp(29px,9vw,46px);line-height:1.1;letter-spacing:-.045em}.top{padding:4px 20px}.top nav{gap:18px}.top.sc{padding:5px 5px 5px 15px;top:10px;left:12px;right:12px;max-width:none}.top.sc nav{gap:clamp(11px,3.600vw,18px)}.top.sc a{font-size:14px}.top.sc nav a:last-child{padding:0 13px}}
 </style>
+<header class="top" id="top"><a class="logo" href="#inicio">Tomàs</a><nav aria-label="Principal"><a href="#sistema">Sistema</a><a href="#casos">Casos</a><a href="#contacto">Contacto</a></nav></header>
 <main>
 <section class="hero" id="inicio">
-  <header class="top"><a class="logo" href="#inicio">Tomàs</a><nav aria-label="Principal"><a href="#sistema">Sistema</a><a href="#casos">Casos</a><a href="#contacto">Contacto</a></nav></header>
   <video class="bgv" autoplay muted loop playsinline poster="v/fondo.jpg" src="v/fondo.mp4" aria-hidden="true" tabindex="-1"></video>
   <div class="me"><video autoplay muted loop playsinline poster="v/yo.jpg" src="v/yo.mp4" aria-label="Tomàs grabando con el móvil en un rodaje"></video></div>
   <div class="say">
@@ -75,7 +83,7 @@ h1 em{font-weight:700}
 
 <style>
 .sys{padding-block:clamp(50px,5vw,76px) clamp(80px,9vw,140px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,530px);gap:clamp(36px,6vw,100px)}
-.sys>div{position:sticky;top:60px;align-self:start}
+.sys>div{position:sticky;top:112px;align-self:start}
 .sys .st{margin-top:14px;color:var(--dim)}
 .gr{--gap:clamp(12px,1.700vw,22px);position:relative;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
 .gr>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
@@ -85,7 +93,8 @@ h1 em{font-weight:700}
 .gl h3{font-size:clamp(16px,1.350vw,19px);line-height:1.18;letter-spacing:-.03em}
 .gl p{font-size:clamp(13px,1.080vw,15.500px);line-height:1.380;color:#4a4541;margin-top:6px}
 .gr .fin{display:flex;align-items:center;padding-left:clamp(16px,2vw,28px);font-size:clamp(14px,1.150vw,16px);line-height:1.4;color:var(--dim)}.fin b{color:var(--ink)}
-@media(max-width:860px){.sys{grid-template-columns:1fr}.sys>div{position:static}.gr{max-width:620px;width:100%;margin:auto}.gl h3{font-size:clamp(15px,2.800vw,20px)}.gl p{font-size:clamp(13px,2vw,15px)}.gl svg{width:clamp(26px,5.500vw,40px)}.gr{max-width:500px}.gr .fin{font-size:clamp(14px,2vw,16px)}}
+@media(max-width:860px){.sys{grid-template-columns:1fr}.sys>div{position:static}.gl svg{width:40px}.gl h3{font-size:20px}.gl p{font-size:15px}.gr li{aspect-ratio:3/2}.gr .fin{font-size:16px}}
+@media(max-width:560px){.gr{grid-auto-rows:1fr}.gr li{aspect-ratio:auto;min-height:47vw}.gl svg{width:30px;margin-bottom:auto}.gl h3{font-size:clamp(15.500px,4.300vw,18px);margin-top:18px}.gl p{font-size:14px;line-height:1.36}.gr .fin{font-size:15px;padding-left:14px}}
 </style>
 <section class="wrap sys" id="sistema">
   <div><h2>Mi sistema, paso a paso.</h2><p class="st">Nada queda al azar. Cada decisión tiene un objetivo.</p></div>
@@ -118,8 +127,11 @@ h1 em{font-weight:700}
 .an b{display:block;font-size:15px;letter-spacing:-.02em;line-height:1.200}.an small{display:none;font-size:13px;color:#ebe7e3;line-height:1.250}
 .an .why{display:block;font-size:13px;line-height:1.300;font-weight:600}.an .on .why{color:var(--acc)}.an .on small{display:block}
 .tl{display:flex;gap:3px;margin:0}.tl i{height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}.tl i::after{content:"";display:block;height:100%;background:var(--acc);transform:scaleX(var(--p,0));transform-origin:0}
-@media(max-width:860px){.top2{grid-template-columns:1fr}.dark h2{max-width:none}.an{max-width:500px;width:100%;margin:auto}}
-@media(max-width:560px){.an{grid-template-columns:1fr}}
+@media(max-width:860px){.top2{grid-template-columns:1fr}.dark h2{max-width:none}}
+@media(max-width:560px){.an{display:block;position:relative;max-width:420px;margin:auto}.an .ph{border-radius:22px;-webkit-tap-highlight-color:transparent}.an .tag{left:14px;bottom:auto;top:32px;transform:none;font-size:14px;padding:4px 11px;pointer-events:none}
+.gp{position:absolute;inset:0;aspect-ratio:auto;padding:14px;border-radius:22px;background:linear-gradient(rgba(25,25,25,.34),transparent 16%,transparent 66%,rgba(25,25,25,.5));pointer-events:none}.tl{gap:4px}.tl i{height:4px;background:rgba(255,255,255,.42)}
+.an ol{flex:none;margin-top:auto}.an li{flex:none}.an li:not(.on){display:none}.an li.on{animation:up .4s cubic-bezier(.3,.7,.2,1)}.an li.on button{height:auto;min-height:88px;padding:13px 15px 13px 13px;gap:0 13px;border-radius:18px;pointer-events:auto;background:linear-gradient(130deg,rgba(40,38,35,.62),rgba(25,25,25,.46) 60%,rgba(60,56,48,.56));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}.an .ic{width:44px;height:44px;border-radius:13px}.an .ic svg{width:24px;height:24px}.an b{font-size:18px}.an small{font-size:14px;margin:2px 0}.an .why{font-size:14px}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
 </style>
 <section class="dark" id="resultados" aria-label="Resultados"><div class="wrap">
     <div class="top2"><h2>Qué hace un vídeo de <em>+870K visitas</em></h2>
@@ -142,7 +154,7 @@ h1 em{font-weight:700}
 .row{display:flex;gap:14px;width:max-content;will-change:transform}.row+.row{margin-top:14px}
 .v{position:relative;flex:none;width:clamp(150px,14.500vw,212px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;margin:0;background:#e9e5e0}
 .v video{pointer-events:none}
-@media(max-width:600px){.vids .hd{display:block}.ar{margin-top:22px}}
+@media(max-width:600px){.vids .hd{margin-bottom:30px}.ar{display:none}.row{gap:10px}.row+.row{margin-top:10px}.v{width:42vw;border-radius:16px}.v .tag{font-size:15px}}
 </style>
 <section class="vids" id="videos">
   <div class="wrap"><div class="hd"><h2>Algunos resultados que he conseguido aplicando mi sistema.</h2>
@@ -151,7 +163,7 @@ h1 em{font-weight:700}
 </section>
 <style>
 .cas{padding-block:clamp(40px,5vw,76px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,530px);gap:clamp(36px,6vw,100px)}
-.cas>div{position:sticky;top:60px;align-self:start}.cas h2{max-width:9ch}
+.cas>div{position:sticky;top:112px;align-self:start}.cas h2{max-width:9ch}
 .cas ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(12px,1.700vw,22px)}
 .cas li{position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(18px,2vw,28px);padding:18px clamp(18px,2vw,28px) 18px clamp(18px,2vw,26px);border-radius:28px;overflow:hidden;background:50%/cover;border:1px solid rgba(255,255,255,.95);box-shadow:0 20px 46px rgba(25,25,25,.13),0 2px 6px rgba(25,25,25,.06)}
 .cas li::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(255,255,255,.5),rgba(255,255,255,.82) 48%,rgba(255,255,255,.66));box-shadow:inset 0 1px 1px #fff,inset 0 0 30px rgba(255,255,255,.5)}
@@ -165,16 +177,17 @@ h1 em{font-weight:700}
 .pill{padding:5px 13px;border-radius:99px;background:var(--acc);font-size:14px;font-weight:600;line-height:1.4}
 .cas h3{font-size:clamp(20px,1.650vw,23px);letter-spacing:-.035em;line-height:1.15;margin:14px 0 9px;text-wrap:balance}
 .cas p{text-wrap:pretty;font-size:15.500px;line-height:1.5;color:#4a4541}
-.num{list-style:none;margin:0 auto;padding:clamp(30px,4vw,56px) 0 clamp(70px,8vw,116px);max-width:660px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,40px);text-align:center}
-.num b{display:block;font-size:clamp(28px,3.400vw,44px);line-height:1;letter-spacing:-.055em}
+.num{list-style:none;margin:0 auto;padding:clamp(30px,4vw,56px) 0 clamp(70px,8vw,116px);max-width:760px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,40px);text-align:center}
+.num b{display:block;font-variant-numeric:tabular-nums;font-size:clamp(34px,4.200vw,56px);line-height:1;letter-spacing:-.055em}
 .num span{display:block;margin:8px auto 0;color:var(--dim);font-size:14px;line-height:1.35;max-width:19ch}
-@media(max-width:860px){.cas{grid-template-columns:1fr}.cas>div{position:static}.cas h2{max-width:none}.cas ul{max-width:500px;width:100%;margin:auto}}
-@media(max-width:560px){.iph{width:104px;border-radius:20px;padding:4px}.iph div{border-radius:17px}.iph img{border-radius:14px}.cas li{padding:14px;gap:16px}.cas h3{font-size:18px;margin:10px 0 6px}.cas p{font-size:14px;line-height:1.42}.pill{font-size:13px;padding:4px 10px}}
+@media(max-width:860px){.cas{grid-template-columns:1fr}.cas>div{position:static}.cas h2{max-width:none}}
+@media(min-width:561px) and (max-width:860px){.cas ul{grid-template-columns:1fr 1fr}.cas li{padding:16px;gap:16px}.iph{width:clamp(84px,13vw,108px)}.cas h3{font-size:19px;margin:10px 0 7px}.cas p{font-size:14.500px;line-height:1.42}.pill{font-size:12.500px;padding:4px 10px;white-space:nowrap}}
+@media(max-width:560px){.iph{width:104px;border-radius:20px;padding:4px}.iph div{border-radius:17px}.iph img{border-radius:14px}.cas li{padding:14px;gap:16px}.cas h3{font-size:clamp(18px,5vw,21px);margin:10px 0 6px}.cas p{font-size:14.500px;line-height:1.42}.cas ul{gap:14px}.pill{font-size:13px;padding:4px 10px}}
 </style>
 <section class="wrap cas" id="casos">
   <div><h2>Algunos casos de éxito</h2></div>
   <ul>
-    <li style="background-image:url(k/b155.jpg)"><div class="iph"><div><img src="k/c155.jpg" alt="Portada del vídeo con 160K visualizaciones" loading="lazy"><i></i></div></div><div class="tx"><span class="pill">160K visualizaciones</span><h3>+60 % de facturación en 3 meses</h3><p>Lanzamiento de un restaurante que se tradujo en un incremento del 60 % de la facturación en 3 meses.</p></div></li>
+    <li style="background-image:url(k/b155.jpg)"><div class="iph"><div><img src="k/c155.jpg" alt="Portada del vídeo con 160K visualizaciones" loading="lazy"><i></i></div></div><div class="tx"><span class="pill">160K visualizaciones</span><h3>+60 % de facturación en 3 meses</h3><p>Lanzamiento de un restaurante que se tradujo en un incremento del 60 % de la facturación en 3 meses.</p></div></li>
     <li style="background-image:url(k/b870.jpg)"><div class="iph"><div><img src="k/870.jpg" alt="Portada del vídeo con 870K visualizaciones" loading="lazy"><i></i></div></div><div class="tx"><span class="pill">870K visualizaciones</span><h3>+500 personas interesadas en el producto</h3><p>Dejaron comentarios y recibieron posteriormente el enlace para acceder a él.</p></div></li>
     <li style="background-image:url(k/b430.jpg)"><div class="iph"><div><img src="k/430.jpg" alt="Portada del vídeo con 680K visualizaciones" loading="lazy"><i></i></div></div><div class="tx"><span class="pill">680K visualizaciones</span><h3>Más comunidad y nuevos seguidores</h3><p>Impacto directo en el crecimiento de la comunidad, impulsando la captación de nuevos seguidores.</p></div></li>
     <li style="background-image:url(k/b30.jpg)"><div class="iph"><div><img src="k/30.jpg" alt="Portada del vídeo con 30K visualizaciones" loading="lazy"><i></i></div></div><div class="tx"><span class="pill">30K visualizaciones</span><h3>+1.100 comentarios</h3><p>Más de 1.000 personas interesadas en los productos mencionados en el vídeo.</p></div></li>
@@ -201,6 +214,7 @@ h1 em{font-weight:700}
 .cta small{user-select:all;display:block;margin-top:22px;font-size:14px;color:#c9c4bf}.cta small:empty{display:none}
 @media(max-width:480px){.bt a{width:100%}}
 </style>
+<style>.rv{opacity:0;transform:translateY(22px)}.rv.in{opacity:1;transform:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}@media(hover:hover){.gl,.cas li{transition:box-shadow .35s,translate .35s}.gl:hover,.cas li:hover{translate:0 -4px;box-shadow:0 28px 58px rgba(25,25,25,.17),0 2px 6px rgba(25,25,25,.06),inset 0 1px 1px #fff}}</style>
 <footer class="cta" id="contacto">
   <video muted loop playsinline preload="none" poster="v/fondo.jpg" data-src="v/fondo.mp4" aria-hidden="true" tabindex="-1" id="cb"></video>
   <h2>Mi objetivo es impulsar las redes de las marcas para que <em>vendan más</em>. <span>¿Hablamos?</span></h2>
@@ -287,7 +301,8 @@ const el=document.getElementById('fun'),NS='http://www.w3.org/2000/svg';
 // Tramos del embudo: [inicio, fin, radio inicial, radio final]
 const SG=[[352,526,177,133],[559,732,131,99],[766,937,99,74],[975,1146,73,55]];
 const LH={vb:[1200,580],v:0,c:222,seg:SG,rx:60,bx:42,ph:[12,32,184,380],out:[200,222],tile:44,cards:[[676,404,246,160],[944,404,246,160]],fs:22,num:46,cap:18};
-const LV={vb:[400,870],v:1,c:200,seg:SG.map(([a,b,p,q])=>[(a-292)*.42+262,(b-292)*.42+262,p*.92,q*.92]),rx:25,bx:18,ph:[145,0,110,226],out:[200,232],tile:32,cards:[[2,714,192,146],[206,714,192,146]],fs:17,num:31,cap:14};
+const LV={vb:[400,870],v:1,c:200,seg:SG.map(([a,b,p,q])=>[(a-292)*.42+262,(b-292)*.42+262,p*.92,q*.92]),rx:25,bx:18,ph:[145,0,110,226],out:[200,232],tile:32,cards:[[2,714,192,146],[206,714,192,146]],fs:18,num:32,cap:16};
+const LM={...LH,fs:26,num:48,cap:21.5};
 let L,layer,flow=[],F=0,E=0,pop=[0,0];
 // Reels del móvil: se deslizan y se reproducen
 const fd=document.getElementById('fd'),RL=['870','430','209','213'].map(n=>{const e=document.createElement('video');e.muted=true;e.loop=true;e.playsInline=true;e.preload='auto';e.poster=`k/${n}.jpg`;e.src=`k/${n}.mp4`;fd.append(e);return e});
@@ -299,7 +314,7 @@ const rad=m=>{for(const[a,b,p,q]of L.seg)if(m<=b)return m<=a?p:p+(q-p)*(m-a)/(b-
 const IC=['M-17 0C-9-13 9-13 17 0 9 13-9 13-17 0ZM-5 0a5 5 0 1 0 10 0 5 5 0 1 0-10 0','M0 14C-22 0-14-15-5-13-2-12 0-9 0-7 0-9 2-12 5-13 14-15 22 0 0 14Z','M-13-6a5 5 0 1 0 10 0 5 5 0 1 0-10 0M-17 12c1-8 5-10 9-10s8 2 9 10M4-10a5 5 0 1 1 1 9M7 3c5 0 8 3 9 9','M-12-6H12L14 14H-14ZM-6-6c0-11 12-11 12 0M5 1c-6-4-10 0-10 3s4 7 10 3M-8 3h8'];
 const person='<g fill="none" stroke="#191919" stroke-width="2.4" stroke-linecap="round"><circle cy="-5" r="4.600"/><path d="M-8.500 10c1-7 5-8.500 8.500-8.500s7.500 1.500 8.500 8.500"/></g>',euro='<text y="8" text-anchor="middle" font-size="23" font-weight="700" fill="#191919">€</text>';
 const draw=()=>{
- const nx=el.clientWidth<600?LV:LH;if(nx===L)return;L=nx;flow=[];
+ const nx=el.clientWidth<600?LV:el.clientWidth<900?LM:LH;if(nx===L)return;L=nx;flow=[];
  const v=L.v,[W,H]=L.vb,[px,py,pw,ph]=L.ph,q=pw*.17,sw=pw*.018,ink='#191919';
  el.setAttribute('viewBox',`0 0 ${W} ${H}`);
  L.ends=L.cards.map(([x,y,w])=>[x+w/2,y]);
@@ -361,6 +376,17 @@ if(still.matches){F=1240;E=18600}else{F=tF=320;E=tE=2400}
 draw();const roF=new ResizeObserver(draw);roF.observe(el);
 if(!still.matches){for(let i=0;i<9;i++){add();flow[i].t=.95-i*.111;place(flow[i])}
  const ioF=new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(on&&!run){run=true;lt=performance.now();requestAnimationFrame(step)}run=on;if(!on)RL.forEach(e=>e.pause())});ioF.observe(el)}
+}
+
+// Cabecera de cristal al bajar
+const top_=document.getElementById('top'),hero=document.getElementById('inicio'),bar=()=>top_.classList.toggle('sc',scrollY>Math.min(120,hero.offsetHeight*.2));addEventListener('scroll',bar,{passive:true});bar();
+// En móvil, tocar el vídeo de 870K avanza o retrocede una parte, como en una historia
+vid.onclick=e=>{if(innerWidth>560)return;const c=[...pt.children].findIndex(l=>l.classList.contains('on')),b=vid.getBoundingClientRect(),n=(c+(e.clientX-b.left<b.width*.33?-1:1)+A.length)%A.length;pt.children[n].firstChild.click()};
+// Aparición suave y cifras que cuentan
+if(!still.matches){
+ const ioV=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;ioV.unobserve(t);t.classList.add('in');setTimeout(()=>t.classList.remove('rv','in'),1500);
+  if(t.matches('.num'))t.querySelectorAll('b').forEach(b=>{const [,p,v,u]=b.textContent.match(/(\D*)(\d+)(.*)/),t0=performance.now(),f=q=>{const k=Math.min(1,(q-t0)/1300);b.textContent=p+Math.round(v*(1-(1-k)**3))+u;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.12});
+ document.querySelectorAll('main h2,.st,.gr>li,.cas li,.num').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)return;e.classList.add('rv');if(e.matches('li'))e.style.setProperty('--d',(([...e.parentNode.children].filter(c=>c.tagName==='LI').indexOf(e))%2)*.09+'s');ioV.observe(e)});
 }
 
 const wa=document.getElementById('wa'),em=document.getElementById('em');
