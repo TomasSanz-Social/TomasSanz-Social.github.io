@@ -47,6 +47,7 @@ video{display:block;width:100%;height:100%;object-fit:cover}
 .say{position:relative;display:grid;grid-template-columns:17.4vw 27vw;column-gap:3.300vw;align-items:center;padding:1.800vw 0 0 8vw}
 .ph{position:relative;aspect-ratio:9/16;border-radius:clamp(10px,1.100vw,16px);overflow:hidden;box-shadow:0 22px 60px rgba(0,0,0,.5)}
 .say .ph{aspect-ratio:181/322;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 0 clamp(5px,.600vw,9px) rgba(255,255,255,.09),0 26px 70px rgba(0,0,0,.42)}
+#hv video{position:absolute;inset:0;z-index:0;visibility:hidden}#hv video.on{z-index:1;visibility:visible}#hv video.in{z-index:2;visibility:visible;animation:hvin .6s cubic-bezier(.4,0,.2,1) both}@keyframes hvin{from{opacity:0;transform:scale(1.045)}}
 .tag{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;white-space:nowrap;padding:5px 13px;border-radius:9px;font-size:16px;font-weight:600;color:#fff;background:rgba(70,68,66,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .tag svg{width:13px;height:14px;flex:none}
 h1{font-size:clamp(19px,2.550vw,46px);font-weight:400;line-height:1.2;letter-spacing:-.03em}
@@ -61,7 +62,7 @@ h1 em{font-weight:700}
   <video class="bgv" autoplay muted loop playsinline poster="v/fondo.jpg" src="v/fondo.mp4" aria-hidden="true" tabindex="-1"></video>
   <div class="me"><video autoplay muted loop playsinline poster="v/yo.jpg" src="v/yo.mp4" aria-label="Tomàs grabando con el móvil en un rodaje"></video></div>
   <div class="say">
-    <div class="ph"><video autoplay muted loop playsinline poster="k/dia3.jpg" src="k/dia3.mp4" aria-label="Día 3 creando una marca de pasta"></video></div>
+    <div class="ph" id="hv" role="img" aria-label="Vídeos creados por Tomàs: una marca de pasta, una tienda de productos para bebé y una inmobiliaria"><video class="on" autoplay muted playsinline preload="auto" poster="h/1.jpg" src="h/1.mp4"></video></div>
     <h1>Hago que empresas <em>lleguen a más gente</em> gracias a redes</h1>
   </div>
 </section>
@@ -256,6 +257,18 @@ rows.forEach((r,i)=>{r.innerHTML=[0,1,2].map(k=>V[i].map(([f,n])=>`<figure class
 
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 if(still.matches)document.querySelectorAll('.hero video').forEach(e=>{e.autoplay=false;e.pause()});
+// ---- PORTADA: vídeos del recuadro, en orden. Para añadir uno, su nombre en h/ (mp4 + jpg) ----
+const HV = ['1','2','3'], HSEG = 5;   // segundos exactos por vídeo
+if(!still.matches){
+ const bx=document.getElementById('hv'),vs=[bx.firstElementChild];
+ HV.slice(1).forEach(n=>{const e=document.createElement('video');e.muted=true;e.playsInline=true;e.preload='auto';e.poster=`h/${n}.jpg`;e.src=`h/${n}.mp4`;bx.append(e);vs.push(e)});
+ let i=0,el=0,lt=performance.now(),see=true;
+ const pl=e=>e.play().catch(()=>{});
+ new IntersectionObserver(e=>{see=e[0].isIntersecting;if(see)pl(vs[i]);else vs.forEach(v=>v.pause())}).observe(bx);
+ const go=()=>{const a=vs[i];i=(i+1)%vs.length;const b=vs[i];b.currentTime=0;b.classList.add('in');pl(b);
+  setTimeout(()=>{vs.forEach(v=>{if(v!==b){v.classList.remove('on','in');v.pause();v.currentTime=0}});b.classList.add('on');b.classList.remove('in')},620)};
+ const f=t=>{const d=(t-lt)/1000;lt=t;if(see&&d<1){el+=d;if(el>=HSEG){el-=HSEG;go()}}requestAnimationFrame(f)};requestAnimationFrame(f);
+}
 const on=e=>{if(!e.src)e.src=e.dataset.src;if(e.paused)e.play().catch(()=>{})};
 // Galería: cada vídeo arranca antes de entrar por el lateral, así nunca se ve una imagen fija
 const cards=rows.map(r=>[...r.querySelectorAll('video')]);cards.flat().forEach(e=>{e.muted=true});
