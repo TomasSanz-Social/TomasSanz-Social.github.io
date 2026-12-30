@@ -280,7 +280,7 @@ if(still.matches)document.querySelectorAll('.hero video').forEach(e=>{e.autoplay
 // Cifra de 870.000: cuenta al aparecer
 if(!still.matches){const b=document.getElementById('n870');let go=0;const io=new IntersectionObserver(e=>{if(!e[0].isIntersecting||go)return;go=1;io.disconnect();const t0=performance.now(),f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1900)),n=Math.round(870*(1-(1-k)**4))*1000;b.textContent='+'+n.toString().replace(/\B(?=(\d{3})+$)/g,'.');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.6});io.observe(b)}
 // Recuento de visitas: sube desde 0 hasta la cifra
-const recount=(b,to,ms=1300,k)=>{const f0=k||(n=>'+'+String(n).replace(/\B(?=(\d{3})+$)/g,'.')),id=b._id=(b._id||0)+1,t0=performance.now();if(still.matches){b.textContent=f0(to);return}const f=t=>{if(b._id!==id)return;const u=Math.min(1,Math.max(0,(t-t0)/ms));b.textContent=f0(u<1?Math.round(to*(1-(1-u)**4)/(to>99?1000:1))*(to>99?1000:1):to);if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const recount=(b,to,ms=1300,k)=>{const f0=k||(n=>'+'+String(n).replace(/\B(?=(\d{3})+$)/g,'.')),id=b._id=(b._id||0)+1,t0=performance.now();if(still.matches){b.textContent=f0(to);return}const f=t=>{if(b._id!==id)return;const u=Math.min(1,Math.max(0,(t-t0)/ms));b.textContent=f0(u<1?Math.round(to*(1-(1-u)**4)/(to>9999?1000:1))*(to>9999?1000:1):to);if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 // ---- PORTADA: vídeos del recuadro, en orden: [nombre en h/ (mp4 + jpg), visitas]. Con 0 no se muestra cifra ----
 const HV = [['1',0],['2',750000],['4',870000],['3',0]], HSEG = 5;   // segundos exactos por vídeo
 if(!still.matches){
