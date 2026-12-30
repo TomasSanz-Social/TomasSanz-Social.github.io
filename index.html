@@ -41,6 +41,9 @@ video{display:block;width:100%;height:100%;object-fit:cover}
 .top.sc::before{opacity:1}.top.sc .logo{font-size:23px}.top.sc nav{gap:clamp(14px,2vw,30px)}.top.sc a{font-size:15px}
 .top.sc nav a:last-child{background:var(--acc);padding:0 16px;font-weight:600}
 .top a:focus-visible{outline-color:currentColor}
+.top .logo,.top.sc .logo{gap:.36em;white-space:nowrap;font-size:clamp(17px,1.500vw,23px);letter-spacing:-.035em;font-weight:400}.top.sc .logo{font-size:18px}.logo b{font-weight:700}.logo i{font-style:normal}
+@media(max-width:640px){.top .logo,.top.sc .logo{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;font-size:17px;line-height:1.1;letter-spacing:-.04em}.logo i{display:none}.logo span{font-size:11.500px;letter-spacing:-.01em}.top nav,.top.sc nav{gap:clamp(9px,3vw,16px)}.top.sc a:not(.logo){font-size:13.500px}.top.sc nav a:last-child{padding:0 11px}}
+@media(max-width:380px){.top .logo,.top.sc .logo{font-size:15.500px}.logo span{font-size:10.400px}.top nav,.top.sc nav{gap:9px}.top a:not(.logo),.top.sc a:not(.logo){font-size:12.800px}.top.sc nav a:last-child{padding:0 9px}}
 .bgv{position:absolute;inset:-6%;z-index:-2;width:112%;height:112%;filter:saturate(.75)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(25,25,25,.5),rgba(25,25,25,.74) 45%,rgba(25,25,25,.64) 75%,rgba(25,25,25,.8))}
 .me{position:relative}.me video{position:absolute;left:0;top:0;width:117%;object-position:50% 60%;-webkit-mask-image:linear-gradient(90deg,#000 62%,rgba(0,0,0,.78) 76%,rgba(0,0,0,.3) 90%,transparent);mask-image:linear-gradient(90deg,#000 62%,rgba(0,0,0,.78) 76%,rgba(0,0,0,.3) 90%,transparent)}
@@ -56,7 +59,7 @@ h1 em{font-weight:700}
 @media(max-height:500px) and (min-width:561px){.hero{height:100svh;min-height:330px}.say{grid-template-columns:calc((100svh - 104px)*.5625) 34vw}}
 @media(max-width:560px){.hero{display:flex;flex-direction:column;justify-content:flex-end;height:100svh;min-height:590px;max-height:900px}.me{position:absolute;inset:0 0 21%}.me video{width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 58%,transparent);mask-image:linear-gradient(#000 58%,transparent)}.say{grid-template-columns:1fr;row-gap:24px;padding:0 20px max(30px,env(safe-area-inset-bottom))}.say .ph{width:clamp(112px,min(35vw,19svh),160px)}h1{font-size:clamp(29px,9vw,46px);line-height:1.1;letter-spacing:-.045em}.top{padding:4px 20px}.top nav{gap:18px}.top.sc{padding:5px 5px 5px 15px;top:10px;left:12px;right:12px;max-width:none}.top.sc nav{gap:clamp(11px,3.600vw,18px)}.top.sc a{font-size:14px}.top.sc nav a:last-child{padding:0 13px}}
 </style>
-<header class="top" id="top"><a class="logo" href="#inicio">Tomàs</a><nav aria-label="Principal"><a href="#sistema">Sistema</a><a href="#casos">Casos</a><a href="#contacto">Contacto</a></nav></header>
+<header class="top" id="top"><a class="logo" href="#inicio"><b>Tomàs Sanz</b> <i>-</i> <span>Social Media Manager</span></a><nav aria-label="Principal"><a href="#sistema">Sistema</a><a href="#casos">Casos</a><a href="#contacto">Contacto</a></nav></header>
 <main>
 <section class="hero" id="inicio">
   <video class="bgv" autoplay muted loop playsinline poster="v/fondo.jpg" src="v/fondo.mp4" aria-hidden="true" tabindex="-1"></video>
