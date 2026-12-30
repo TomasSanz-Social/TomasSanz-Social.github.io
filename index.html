@@ -125,6 +125,8 @@ h1 em{font-weight:700}
 .dark h2{max-width:18ch}.dark .st{margin-top:20px;color:#c9c4bf;max-width:44ch}
 .top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,530px);gap:clamp(36px,6vw,100px);align-items:start}
 .dark h2{max-width:15ch}
+@media(min-width:861px){.dark .top2{align-items:center}}
+.stat{margin-top:clamp(24px,2.400vw,34px);padding-top:clamp(18px,1.700vw,24px);border-top:1px solid rgba(255,255,255,.2);max-width:530px}.stat b{display:block;font-size:clamp(60px,7vw,104px);font-weight:700;line-height:.95;letter-spacing:-.065em;color:var(--acc);font-variant-numeric:tabular-nums;margin-left:-.04em}.stat span{display:block;margin-top:10px;font-size:clamp(17px,1.500vw,22px);font-weight:600;color:#fff}
 .an{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.700vw,22px)}
 .an .ph{height:auto;min-height:0;width:100%}
 .gp{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;gap:clamp(8px,1vw,12px);padding:11px;background:linear-gradient(rgba(25,25,25,.42),rgba(25,25,25,.62)),url(k/blur.jpg) 50%/cover}
@@ -145,7 +147,7 @@ h1 em{font-weight:700}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
 </style>
 <section class="dark" id="resultados" aria-label="Resultados"><div class="wrap">
-    <div class="top2"><div><h2>Un ejemplo de cómo convierto un vídeo viral en un vídeo que <em>vende</em></h2><p class="st">Parto de una idea o tendencia con potencial viral y la adapto a la marca. Cada parte del vídeo cumple una función: despertar interés, conectar con la audiencia y llevarla a actuar.</p></div>
+    <div class="top2"><div><h2>Un ejemplo de cómo convierto un vídeo viral en un vídeo que <em>vende</em></h2><p class="st">Parto de una idea o tendencia con potencial viral y la adapto a la marca. Cada parte del vídeo cumple una función: despertar interés, conectar con la audiencia y llevarla a actuar.</p><p class="stat"><b id="n870">+870.000</b><span>visitas con un solo vídeo</span></p></div>
   <div class="an">
     <div class="ph"><video id="an" muted loop playsinline preload="metadata" poster="k/full.jpg" src="k/full.mp4" aria-label="Vídeo de 870.000 visualizaciones"></video><span class="tag"><svg viewBox="0 0 13 14" fill="none" stroke="#fff" stroke-width="1.700" stroke-linejoin="round" aria-hidden="true"><path d="M2 1.500v11L11.500 7Z"/></svg>870K</span></div>
     <div class="gp"><div class="tl" id="tl" aria-hidden="true"></div><ol id="parts"></ol></div>
@@ -260,6 +262,8 @@ rows.forEach((r,i)=>{r.innerHTML=[0,1,2].map(k=>V[i].map(([f,n])=>`<figure class
 
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 if(still.matches)document.querySelectorAll('.hero video').forEach(e=>{e.autoplay=false;e.pause()});
+// Cifra de 870.000: cuenta al aparecer
+if(!still.matches){const b=document.getElementById('n870');let go=0;const io=new IntersectionObserver(e=>{if(!e[0].isIntersecting||go)return;go=1;io.disconnect();const t0=performance.now(),f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1900)),n=Math.round(870*(1-(1-k)**4))*1000;b.textContent='+'+n.toString().replace(/\B(?=(\d{3})+$)/g,'.');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.6});io.observe(b)}
 // ---- PORTADA: vídeos del recuadro, en orden. Para añadir uno, su nombre en h/ (mp4 + jpg) ----
 const HV = ['1','2','3'], HSEG = 5;   // segundos exactos por vídeo
 if(!still.matches){
